@@ -148,22 +148,44 @@
                             </h4>
 
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
-                                <label class="flex items-center space-x-2 text-sm">
-                                    <input type="checkbox" name="score_mit" class="accent-blue-600" />
-                                    <span>MIT SCORE</span>
-                                </label>
-                                <label class="flex items-center space-x-2 text-sm">
-                                    <input type="checkbox" name="score_doench" class="accent-blue-600" />
-                                    <span>DOENCH</span>
-                                </label>
-                                <label class="flex items-center space-x-2 text-sm">
-                                    <input type="checkbox" name="score_cfd" class="accent-blue-600" />
-                                    <span>CFD</span>
-                                </label>
-                                <label class="flex items-center space-x-2 text-sm">
-                                    <input type="checkbox" name="score_gc" class="accent-blue-600" />
-                                    <span>GC CONTENT</span>
-                                </label>
+                                <!-- MIT SCORE -->
+                                <div>
+                                    <input type="hidden" name="score_mit" id="score_mit_input" value="false">
+                                    <button type="button" onclick="toggleScoreOption('score_mit')" id="score_mit_btn"
+                                        class="w-full text-sm font-medium border rounded-lg px-4 py-2 text-gray-700 border-gray-300 hover:bg-gray-100 transition-colors cursor-pointer">
+                                        MIT
+                                    </button>
+                                </div>
+
+                                <!-- DOENCH -->
+                                <div>
+                                    <input type="hidden" name="score_doench" id="score_doench_input"
+                                        value="false">
+                                    <button type="button" onclick="toggleScoreOption('score_doench')"
+                                        id="score_doench_btn"
+                                        class="w-full text-sm font-medium border rounded-lg px-4 py-2 text-gray-700 border-gray-300 hover:bg-gray-100 transition-colors cursor-pointer">
+                                        Doench
+                                    </button>
+                                </div>
+
+                                <!-- CFD -->
+                                <div>
+                                    <input type="hidden" name="score_cfd" id="score_cfd_input" value="false">
+                                    <button type="button" onclick="toggleScoreOption('score_cfd')"
+                                        id="score_cfd_btn"
+                                        class="w-full text-sm font-medium border rounded-lg px-4 py-2 text-gray-700 border-gray-300 hover:bg-gray-100 transition-colors cursor-pointer">
+                                        CFD
+                                    </button>
+                                </div>
+
+                                <!-- GC CONTENT -->
+                                <div>
+                                    <input type="hidden" name="score_gc" id="score_gc_input" value="false">
+                                    <button type="button" onclick="toggleScoreOption('score_gc')" id="score_gc_btn"
+                                        class="w-full text-sm font-medium border rounded-lg px-4 py-2 text-gray-700 border-gray-300 hover:bg-gray-100 transition-colors cursor-pointer">
+                                        GC Content
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- Buttons -->
@@ -183,81 +205,84 @@
             </div>
         </div>
     </div>
+</body>
 
-    <script>
-        let selectedFish = {};
-        let isClosing = false;
-        let fishData = [];
+</html>
 
-        // Load fish data from JSON file
-        async function loadFishData() {
-            try {
-                showLoadingState();
-                const response = await fetch("/data/fishInfo.json");
+<script>
+    let selectedFish = {};
+    let isClosing = false;
+    let fishData = [];
 
-                if (!response.ok) {
-                    throw new Error(
-                        `HTTP error! status: ${response.status}`
-                    );
-                }
+    // Load fish data from JSON file
+    async function loadFishData() {
+        try {
+            showLoadingState();
+            const response = await fetch("/data/fishInfo.json");
 
-                fishData = await response.json();
-                renderFishCards();
-                showFishSelection();
-            } catch (error) {
-                console.error("Error loading fish data:", error);
-                showErrorState();
+            if (!response.ok) {
+                throw new Error(
+                    `HTTP error! status: ${response.status}`
+                );
             }
+
+            fishData = await response.json();
+            renderFishCards();
+            showFishSelection();
+        } catch (error) {
+            console.error("Error loading fish data:", error);
+            showErrorState();
         }
+    }
 
-        // Show different states
-        function showLoadingState() {
-            document
-                .getElementById("loadingState")
-                .classList.remove("hidden");
-            document.getElementById("errorState").classList.add("hidden");
-            document
-                .getElementById("fish-selection")
-                .classList.add("hidden");
-        }
+    // Show different states
+    function showLoadingState() {
+        document
+            .getElementById("loadingState")
+            .classList.remove("hidden");
+        document.getElementById("errorState").classList.add("hidden");
+        document
+            .getElementById("fish-selection")
+            .classList.add("hidden");
+    }
 
-        function showErrorState() {
-            document.getElementById("loadingState").classList.add("hidden");
-            document
-                .getElementById("errorState")
-                .classList.remove("hidden");
-            document
-                .getElementById("fish-selection")
-                .classList.add("hidden");
-        }
+    function showErrorState() {
+        document.getElementById("loadingState").classList.add("hidden");
+        document
+            .getElementById("errorState")
+            .classList.remove("hidden");
+        document
+            .getElementById("fish-selection")
+            .classList.add("hidden");
+    }
 
-        function showFishSelection() {
-            document.getElementById("loadingState").classList.add("hidden");
-            document.getElementById("errorState").classList.add("hidden");
-            document
-                .getElementById("fish-selection")
-                .classList.remove("hidden");
-        }
+    function showFishSelection() {
+        document.getElementById("loadingState").classList.add("hidden");
+        document.getElementById("errorState").classList.add("hidden");
+        document
+            .getElementById("fish-selection")
+            .classList.remove("hidden");
+    }
 
-        // Render fish cards from JSON data
-        function renderFishCards() {
-            const fishGrid = document.getElementById("fishGrid");
-            fishGrid.innerHTML = "";
+    // Render fish cards from JSON data
+    function renderFishCards() {
+        const fishGrid = document.getElementById("fishGrid");
+        fishGrid.innerHTML = "";
 
-            fishData.forEach((fish, index) => {
-                const fishCard = document.createElement("div");
-                fishCard.className =
-                    "fish-card bg-white rounded-lg overflow-hidden shadow hover:shadow-lg border-2 border-transparent transition-all duration-300 cursor-pointer transform hover:scale-98 hover:border-blue-300";
-                fishCard.setAttribute("data-fish-name", fish.name);
-                fishCard.onclick = () =>
-                    selectFish({
-                        name: fish.name,
-                        type: fish.scientific_name,
-                        description: `A beautiful ${fish.name} (${fish.scientific_name})`,
-                        image: fish.fish_url,
-                    });
+        fishData.forEach((fish, index) => {
+            const fishCard = document.createElement("div");
+            fishCard.className =
+                "fish-card bg-white rounded-lg overflow-hidden shadow hover:shadow-lg border-2 border-transparent transition-all duration-300 cursor-pointer transform hover:scale-98 hover:border-blue-300";
+            fishCard.setAttribute("data-fish-name", fish.name);
+            fishCard.onclick = () =>
+                selectFish({
+                    name: fish.name,
+                    type: fish.scientific_name,
+                    description: `A beautiful ${fish.name} (${fish.scientific_name})`,
+                    image: fish.fish_url,
+                });
 
-                fishCard.innerHTML = `
+            fishCard.innerHTML = `
                         <div class="relative">
                             <img
                                 src="${fish.fish_url}"
@@ -277,267 +302,288 @@
                         </div>
                     `;
 
-                fishGrid.appendChild(fishCard);
-            });
+            fishGrid.appendChild(fishCard);
+        });
+    }
+
+    function openModal() {
+        const modal = document.getElementById("modal");
+        const modalContent = document.getElementById("modalContent");
+        const backdrop = document.getElementById("backdrop");
+
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+
+        // Reset any closing state
+        modalContent.classList.remove("closing");
+        backdrop.classList.remove("fade-out");
+
+        // Load fish data if not already loaded
+        if (fishData.length === 0) {
+            loadFishData();
+        } else {
+            showFishSelection();
         }
 
-        function openModal() {
-            const modal = document.getElementById("modal");
-            const modalContent = document.getElementById("modalContent");
-            const backdrop = document.getElementById("backdrop");
+        // Trigger entrance animations
+        setTimeout(() => {
+            modalContent.classList.add("fade-in");
+        }, 10);
+    }
 
-            modal.classList.remove("hidden");
-            document.body.style.overflow = "hidden";
+    function closeModal() {
+        if (isClosing) return;
+        isClosing = true;
 
-            // Reset any closing state
-            modalContent.classList.remove("closing");
+        const modal = document.getElementById("modal");
+        const modalContent = document.getElementById("modalContent");
+        const backdrop = document.getElementById("backdrop");
+
+        // Add closing animations
+        modalContent.classList.add("closing");
+        backdrop.classList.add("fade-out");
+
+        // Hide modal after animation
+        setTimeout(() => {
+            modal.classList.add("hidden");
+            document.body.style.overflow = "auto";
+            goBack(); // reset to stage 1 when closed
+            isClosing = false;
+
+            // Clean up animation classes
+            modalContent.classList.remove("closing", "fade-in");
             backdrop.classList.remove("fade-out");
 
-            // Load fish data if not already loaded
-            if (fishData.length === 0) {
-                loadFishData();
-            } else {
-                showFishSelection();
-            }
+            // Clear search when closing
+            document.getElementById("searchInput").value = "";
+            filterFish("");
+        }, 300);
+    }
 
-            // Trigger entrance animations
-            setTimeout(() => {
-                modalContent.classList.add("fade-in");
-            }, 10);
+    function toggleScoreOption(id) {
+        const btn = document.getElementById(`${id}_btn`);
+        const input = document.getElementById(`${id}_input`);
+        const isActive = btn.classList.contains('bg-blue-100');
+
+        if (isActive) {
+            // Uncheck
+            btn.classList.remove('bg-blue-100', 'border-blue-500', 'text-blue-700');
+            btn.classList.add('border-gray-300', 'text-gray-700');
+            input.value = 'false';
+        } else {
+            // Check
+            btn.classList.add('bg-blue-100', 'border-blue-500', 'text-blue-700');
+            btn.classList.remove('border-gray-300', 'text-gray-700');
+            input.value = 'true';
         }
+    }
 
-        function closeModal() {
-            if (isClosing) return;
-            isClosing = true;
 
-            const modal = document.getElementById("modal");
-            const modalContent = document.getElementById("modalContent");
-            const backdrop = document.getElementById("backdrop");
+    function selectFish(fish) {
+        selectedFish = fish;
 
-            // Add closing animations
-            modalContent.classList.add("closing");
-            backdrop.classList.add("fade-out");
+        document.getElementById("selectedFishName").value = fish.name;
+        document.getElementById("selectedFishType").value = fish.type;
+        document.getElementById("fishImage").src = fish.image;
+        document.getElementById("fishCommonName").textContent =
+            fish.name;
+        document.getElementById("fishScientificName").textContent =
+            fish.type;
 
-            // Hide modal after animation
-            setTimeout(() => {
-                modal.classList.add("hidden");
-                document.body.style.overflow = "auto";
-                goBack(); // reset to stage 1 when closed
-                isClosing = false;
+        // Hide stage 1 and show stage 2
+        document
+            .getElementById("fish-selection")
+            .classList.add("slide-out-left");
+        document
+            .getElementById("header-stage-1")
+            .classList.add("hidden");
+        document
+            .getElementById("header-stage-2")
+            .classList.remove("hidden");
 
-                // Clean up animation classes
-                modalContent.classList.remove("closing", "fade-in");
-                backdrop.classList.remove("fade-out");
-
-                // Clear search when closing
-                document.getElementById("searchInput").value = "";
-                filterFish("");
-            }, 300);
-        }
-
-        function selectFish(fish) {
-            selectedFish = fish;
-
-            document.getElementById("selectedFishName").value = fish.name;
-            document.getElementById("selectedFishType").value = fish.type;
-            document.getElementById("fishImage").src = fish.image;
-            document.getElementById("fishCommonName").textContent =
-                fish.name;
-            document.getElementById("fishScientificName").textContent =
-                fish.type;
-
-            // Hide stage 1 and show stage 2
+        setTimeout(() => {
             document
                 .getElementById("fish-selection")
-                .classList.add("slide-out-left");
-            document
-                .getElementById("header-stage-1")
                 .classList.add("hidden");
             document
-                .getElementById("header-stage-2")
-                .classList.remove("hidden");
+                .getElementById("fish-selection")
+                .classList.remove("slide-out-left");
 
-            setTimeout(() => {
-                document
-                    .getElementById("fish-selection")
-                    .classList.add("hidden");
-                document
-                    .getElementById("fish-selection")
-                    .classList.remove("slide-out-left");
-
-                const form = document.getElementById("fish-form");
-                form.classList.remove("hidden");
-                form.classList.add("slide-in-right");
-            }, 300);
-        }
-
-        function goBack() {
-            const selection = document.getElementById("fish-selection");
             const form = document.getElementById("fish-form");
+            form.classList.remove("hidden");
+            form.classList.add("slide-in-right");
+        }, 300);
+    }
 
-            form.classList.add("slide-out-left");
+    function goBack() {
+        const selection = document.getElementById("fish-selection");
+        const form = document.getElementById("fish-form");
 
-            // Restore headers
-            document
-                .getElementById("header-stage-1")
-                .classList.remove("hidden");
-            document
-                .getElementById("header-stage-2")
-                .classList.add("hidden");
+        form.classList.add("slide-out-left");
+
+        // Restore headers
+        document
+            .getElementById("header-stage-1")
+            .classList.remove("hidden");
+        document
+            .getElementById("header-stage-2")
+            .classList.add("hidden");
+
+        setTimeout(() => {
+            form.classList.add("hidden");
+            form.classList.remove("slide-out-left", "slide-in-right");
+
+            selection.classList.remove("hidden");
+            selection.classList.add("slide-in-right");
 
             setTimeout(() => {
-                form.classList.add("hidden");
-                form.classList.remove("slide-out-left", "slide-in-right");
+                selection.classList.remove("slide-in-right");
+            }, 400);
+        }, 300);
+    }
 
-                selection.classList.remove("hidden");
-                selection.classList.add("slide-in-right");
+    function filterFish(searchTerm) {
+        const fishCards = document.querySelectorAll(".fish-card");
+        const noResults = document.getElementById("noResults");
+        let visibleCount = 0;
 
-                setTimeout(() => {
-                    selection.classList.remove("slide-in-right");
-                }, 400);
-            }, 300);
-        }
+        const search = searchTerm.toLowerCase().trim();
 
-        function filterFish(searchTerm) {
-            const fishCards = document.querySelectorAll(".fish-card");
-            const noResults = document.getElementById("noResults");
-            let visibleCount = 0;
+        fishCards.forEach((card) => {
+            const fishName = card
+                .getAttribute("data-fish-name")
+                .toLowerCase();
+            const fishTitle = card
+                .querySelector("h4")
+                .textContent.toLowerCase();
+            const fishType = card
+                .querySelector("p")
+                .textContent.toLowerCase();
 
-            const search = searchTerm.toLowerCase().trim();
-
-            fishCards.forEach((card) => {
-                const fishName = card
-                    .getAttribute("data-fish-name")
-                    .toLowerCase();
-                const fishTitle = card
-                    .querySelector("h4")
-                    .textContent.toLowerCase();
-                const fishType = card
-                    .querySelector("p")
-                    .textContent.toLowerCase();
-
-                if (
-                    search === "" ||
-                    fishName.includes(search) ||
-                    fishTitle.includes(search) ||
-                    fishType.includes(search)
-                ) {
-                    card.style.display = "block";
-                    visibleCount++;
-                } else {
-                    card.style.display = "none";
-                }
-            });
-
-            // Show/hide no results message
-            if (visibleCount === 0 && search !== "") {
-                noResults.classList.remove("hidden");
+            if (
+                search === "" ||
+                fishName.includes(search) ||
+                fishTitle.includes(search) ||
+                fishType.includes(search)
+            ) {
+                card.style.display = "block";
+                visibleCount++;
             } else {
-                noResults.classList.add("hidden");
+                card.style.display = "none";
             }
+        });
+
+        // Show/hide no results message
+        if (visibleCount === 0 && search !== "") {
+            noResults.classList.remove("hidden");
+        } else {
+            noResults.classList.add("hidden");
+        }
+    }
+
+    async function handleSubmit(event) {
+        event.preventDefault();
+
+        // Get form data
+        const formData = new FormData(event.target);
+        const fishImageLink = document.getElementById('fishImage').src;
+        const fishName = formData.get('fish_name');
+        const parseBool = (val) => val === 'true';
+
+        const customData = {
+            scientificName: formData.get('fish_type'),
+            genomeSequence: formData.get('genome_sequence'),
+            scores: {
+                mit: parseBool(formData.get('score_mit')),
+                doench: parseBool(formData.get('score_doench')),
+                cfd: parseBool(formData.get('score_cfd')),
+                gc: parseBool(formData.get('score_gc'))
+            }
+        };
+
+        try {
+            const response = await axios.post('/add-guide-seq', customData);
+
+            if (response.data.status === "queued" && response.data.req_id) {
+                const entry = {
+                    fishName: fishName,
+                    scientificName: customData.scientificName,
+                    genomeSeq: customData.genomeSequence,
+                    scoring: customData.scores,
+                    fishImageLink: fishImageLink,
+                    status: 'Queued',
+                    req_id: response.data.req_id,
+                    createdAt: new Date().toISOString()
+                };
+                await saveToIndexedDB(entry);
+            } else {
+                alert('Error from backend: ' + JSON.stringify(response.data));
+            }
+        } catch (error) {
+            console.error('Submission error:', error);
+            alert('Submission failed. Check console.');
         }
 
-        async function handleSubmit(event) {
-            event.preventDefault();
+        // Close modal
+        closeModal();
 
-            // Get form data
-            const formData = new FormData(event.target);
-            const fishImageLink = document.getElementById('fishImage').src;
-            const fishName = formData.get('fish_name');
+        // Reset form
+        event.target.reset();
+    }
 
-            const customData = {
-                scientificName: formData.get('fish_type'),
-                genomeSequence: formData.get('genome_sequence'),
-                scores: {
-                    mit: formData.get('score_mit') !== null,
-                    doench: formData.get('score_doench') !== null,
-                    cfd: formData.get('score_cfd') !== null,
-                    gc: formData.get('score_gc') !== null
+    function saveToIndexedDB(entry) {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open("FishQueueDB", 1);
+            const channel = new BroadcastChannel('fishQueueChanges');
+
+            request.onupgradeneeded = function(event) {
+                const db = event.target.result;
+                if (!db.objectStoreNames.contains("requests")) {
+                    db.createObjectStore("requests", {
+                        keyPath: "req_id"
+                    });
                 }
             };
 
-            try {
-                const response = await axios.post('/add-guide-seq', customData);
+            request.onsuccess = function(event) {
+                const db = event.target.result;
+                const tx = db.transaction("requests", "readwrite");
+                const store = tx.objectStore("requests");
 
-                if (response.data.queued === true && response.data.req_id) {
-                    const entry = {
-                        fishName: fishName,
-                        scientificName: customData.scientificName,
-                        genomeSeq: customData.genomeSequence,
-                        scoring: customData.scores,
-                        fishImageLink: fishImageLink,
-                        req_id: response.data.req_id,
-                        createdAt: new Date().toISOString()
-                    };
-                    await saveToIndexedDB(entry);
-                } else {
-                    alert('Error from backend: ' + JSON.stringify(response.data));
-                }
-            } catch (error) {
-                console.error('Submission error:', error);
-                alert('Submission failed. Check console.');
-            }
+                store.put(entry);
 
-            // Close modal
+                tx.oncomplete = () => {
+                    channel.postMessage('refresh');
+                    resolve();
+                };
+                tx.onerror = () => reject(tx.error);
+            };
+
+            request.onerror = function() {
+                reject(request.error);
+            };
+        });
+    }
+
+    // ESC key handler
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape" && !isClosing) {
             closeModal();
-
-            // Reset form
-            event.target.reset();
         }
+    });
 
-        function saveToIndexedDB(entry) {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open("FishQueueDB", 1);
-                const channel = new BroadcastChannel('fishQueueChanges');
-
-                request.onupgradeneeded = function(event) {
-                    const db = event.target.result;
-                    if (!db.objectStoreNames.contains("requests")) {
-                        db.createObjectStore("requests", {
-                            keyPath: "req_id"
-                        });
-                    }
-                };
-
-                request.onsuccess = function(event) {
-                    const db = event.target.result;
-                    const tx = db.transaction("requests", "readwrite");
-                    const store = tx.objectStore("requests");
-
-                    store.put(entry);
-
-                    tx.oncomplete = () => {
-                        channel.postMessage('refresh'); 
-                        resolve();
-                    };
-                    tx.onerror = () => reject(tx.error);
-                };
-
-                request.onerror = function() {
-                    reject(request.error);
-                };
-            });
-        }
-
-        // ESC key handler
-        document.addEventListener("keydown", function(e) {
-            if (e.key === "Escape" && !isClosing) {
+    // Prevent backdrop clicks during closing animation
+    document
+        .getElementById("backdrop")
+        .addEventListener("click", function(e) {
+            if (!isClosing) {
                 closeModal();
             }
         });
 
-        // Prevent backdrop clicks during closing animation
-        document
-            .getElementById("backdrop")
-            .addEventListener("click", function(e) {
-                if (!isClosing) {
-                    closeModal();
-                }
-            });
-
-        // Add CSS animations
-        const style = document.createElement("style");
-        style.textContent = `
+    // Add CSS animations
+    const style = document.createElement("style");
+    style.textContent = `
                 .fade-in {
                     animation: fadeIn 0.3s ease-out;
                 }
@@ -583,8 +629,5 @@
                     to { transform: translateX(0); opacity: 1; }
                 }
             `;
-        document.head.appendChild(style);
-    </script>
-</body>
-
-</html>
+    document.head.appendChild(style);
+</script>

@@ -66,7 +66,8 @@
                         nameOfFish: item.fishName || 'Unnamed Fish',
                         req_id: item.req_id,
                         genome: item.genomeSeq || 'Not Available',
-                        status: 'Ready',
+                        status: item.status || 'Processing',
+                        scoring: item.scoring,
                         date: new Date(item.createdAt).toLocaleDateString(),
                         time: new Date(item.createdAt).toLocaleTimeString()
                     }));
@@ -77,7 +78,7 @@
 
                     <button
                         class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 p-2 rounded-lg border border-red-400 hover:bg-red-500/20 transition-all duration-300 cursor-pointer"
-                        title="Delete" x-on:click="handleDelete(item.req_id)">
+                        title="Delete" x-on:click.stop="handleDelete(item.req_id)">
                         <x-heroicon-o-trash class="w-4 h-4 sm:w-5 sm:h-5 text-red-400" />
                     </button>
 
@@ -168,9 +169,7 @@
 
             deleteRequest.onsuccess = () => {
                 console.log(`Request ${req_id} deleted successfully`);
-                console.log("hello");
                 channel.postMessage('refresh');
-                console.log("world");
             };
 
             deleteRequest.onerror = () => {

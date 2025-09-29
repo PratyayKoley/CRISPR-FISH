@@ -14,99 +14,198 @@
         <div id="resultBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300"></div>
         <div class="fixed inset-0 flex items-end md:items-center justify-center">
             <div id="resultModalContent"
-                class="w-full md:w-[90%] lg:w-[80%] xl:w-[70%] bg-white rounded-t-xl md:rounded-xl shadow-2xl overflow-hidden flex flex-col h-[85vh] md:h-[80vh] transition-all duration-300">
+                class="w-full md:w-[90%] lg:w-[80%] xl:w-[70%] bg-white rounded-t-xl md:rounded-xl shadow-2xl overflow-y-auto flex flex-col h-[85vh] md:h-[80vh] p-6 space-y-6 transition-all duration-300">
 
-                <div class="overflow-auto h-full border border-gray-200 rounded-xl shadow-inner">
-                    <table class="min-w-full divide-y divide-gray-300 table-auto text-sm">
-                        <thead class="bg-gray-100 text-gray-700">
-                            <tr>
-                                <th class="px-4 py-3 text-left border-r border-gray-400">Position / Strand</th>
-                                <th class="px-4 py-3 text-left border-r border-gray-400">Guide Sequence + PAM</th>
-                                <th class="px-4 py-3 text-left border-r border-gray-400">MIT Specificity Score</th>
-                                <th class="px-4 py-3 text-left border-r border-gray-400">CFD Specificity Score</th>
-                                <th class="px-4 py-3 text-left border-r border-gray-400">Doench</th>
-                                <th class="px-4 py-3 text-left border-r border-gray-400">GC Content</th>
-                                <th class="px-4 py-3 text-left border-r border-gray-400">Off-targets<br>0-1-2-3-4 mismatches</th>
-                                <th class="px-4 py-3 text-left">Off-targets Region</th>
-                            </tr>
-                        </thead>
+                <div class="sticky top-0 bg-white z-10 pb-4 border-b border-gray-200">
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-3">
+                        <textarea class="w-full h-24 font-mono focus:outline-none resize-none text-sm" readonly>ATGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGCTAGC</textarea>
+                    </div>
+                </div>
 
-                        <tbody class="divide-y divide-gray-200">
-                            <tr class="hover:bg-gray-50 transition-colors">
-                                <td class="px-4 py-2 border-r border-gray-400">Nandor the Relentless</td>
-                                <td class="px-4 py-2 border-r border-gray-400">04/06/1262</td>
-                                <td class="px-4 py-2 border-r border-gray-400">Vampire Warrior</td>
-                                <td class="px-4 py-2 border-r border-gray-400">High</td>
-                                <td class="px-4 py-2 border-r border-gray-400">75%</td>
-                                <td class="px-4 py-2 border-r border-gray-400">60%</td>
-                                <td class="px-4 py-2 border-r border-gray-400">3-1-0-0-0</td>
-                                <td class="px-4 py-2">Exonic</td>
-                            </tr>
-                            <tr class="bg-gray-50 hover:bg-gray-100 transition-colors">
-                                <td class="px-4 py-2 border-r border-gray-400">Laszlo Cravensworth</td>
-                                <td class="px-4 py-2 border-r border-gray-400">19/10/1678</td>
-                                <td class="px-4 py-2 border-r border-gray-400">Vampire Gentleman</td>
-                                <td class="px-4 py-2 border-r border-gray-400">Medium</td>
-                                <td class="px-4 py-2 border-r border-gray-400">60%</td>
-                                <td class="px-4 py-2 border-r border-gray-400">55%</td>
-                                <td class="px-4 py-2 border-r border-gray-400">1-2-1-0-0</td>
-                                <td class="px-4 py-2">Intronic</td>
-                            </tr>
-                            <tr class="hover:bg-gray-50 transition-colors">
-                                <td class="px-4 py-2 border-r border-gray-400">Nadja</td>
-                                <td class="px-4 py-2 border-r border-gray-400">15/03/1593</td>
-                                <td class="px-4 py-2 border-r border-gray-400">Vampire Seductress</td>
-                                <td class="px-4 py-2 border-r border-gray-400">High</td>
-                                <td class="px-4 py-2 border-r border-gray-400">85%</td>
-                                <td class="px-4 py-2 border-r border-gray-400">66%</td>
-                                <td class="px-4 py-2 border-r border-gray-400">4-0-0-0-0</td>
-                                <td class="px-4 py-2">Exonic</td>
-                            </tr>
-                            <tr class="bg-gray-50 hover:bg-gray-100 transition-colors">
-                                <td class="px-4 py-2 border-r border-gray-400">Colin Robinson</td>
-                                <td class="px-4 py-2 border-r border-gray-400">01/09/1971</td>
-                                <td class="px-4 py-2 border-r border-gray-400">Energy Vampire</td>
-                                <td class="px-4 py-2 border-r border-gray-400">Low</td>
-                                <td class="px-4 py-2 border-r border-gray-400">30%</td>
-                                <td class="px-4 py-2 border-r border-gray-400">40%</td>
-                                <td class="px-4 py-2 border-r border-gray-400">0-0-2-1-1</td>
-                                <td class="px-4 py-2">Intergenic</td>
-                            </tr>
-                            <tr class="hover:bg-gray-50 transition-colors">
-                                <td class="px-4 py-2 border-r">Guillermo de la Cruz</td>
-                                <td class="px-4 py-2 border-r">18/11/1991</td>
-                                <td class="px-4 py-2 border-r">Familiar</td>
-                                <td class="px-4 py-2 border-r">Medium</td>
-                                <td class="px-4 py-2 border-r">65%</td>
-                                <td class="px-4 py-2 border-r">50%</td>
-                                <td class="px-4 py-2 border-r">2-1-1-0-0</td>
-                                <td class="px-4 py-2">Promoter</td>
-                            </tr>
-                            <tr class="hover:bg-gray-50 transition-colors">
-                                <td class="px-4 py-2 border-r">Guillermo de la Cruz</td>
-                                <td class="px-4 py-2 border-r">18/11/1991</td>
-                                <td class="px-4 py-2 border-r">Familiar</td>
-                                <td class="px-4 py-2 border-r">Medium</td>
-                                <td class="px-4 py-2 border-r">65%</td>
-                                <td class="px-4 py-2 border-r">50%</td>
-                                <td class="px-4 py-2 border-r">2-1-1-0-0</td>
-                                <td class="px-4 py-2">Promoter</td>
-                            </tr>
-                            <tr class="hover:bg-gray-50 transition-colors">
-                                <td class="px-4 py-2 border-r">Guillermo de la Cruz</td>
-                                <td class="px-4 py-2 border-r">18/11/1991</td>
-                                <td class="px-4 py-2 border-r">Familiar</td>
-                                <td class="px-4 py-2 border-r">Medium</td>
-                                <td class="px-4 py-2 border-r">65%</td>
-                                <td class="px-4 py-2 border-r">50%</td>
-                                <td class="px-4 py-2 border-r">2-1-1-0-0</td>
-                                <td class="px-4 py-2">Promoter</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="space-y-4">
+
+                    <!-- gRNA 1 -->
+                    <div class="border border-gray-300 rounded-lg">
+                        <div class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 transition-colors"
+                            onclick="toggleDropdown('dropdown1')">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-lg font-mono">></span>
+                                <span class="font-mono font-medium">atgcatgc</span>
+                                <span class="text-sm text-gray-500">mit: 90 doench: 80 gc: 60</span>
+                            </div>
+                            <svg id="arrow1" class="w-5 h-5 text-gray-400 transition-transform duration-200"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+
+                        <div id="dropdown1" class="hidden">
+                            <div class="px-4 pb-4">
+                                <div class="bg-gray-50 rounded-lg p-3 mb-3 text-sm font-mono">
+                                    <div>mit:</div>
+                                    <div>doench:</div>
+                                    <div>cfd:</div>
+                                    <div>gc:</div>
+                                </div>
+
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full text-xs border border-gray-300">
+                                        <thead class="bg-gray-100">
+                                            <tr>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">mismatch</th>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">header</th>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">location</th>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">scores(if
+                                                    exists)</th>
+                                                <th class="px-2 py-2 text-left">...</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-200">
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-2 py-2 border-r border-gray-300">0</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">chr1:12345</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">Exonic</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">0.95</td>
+                                                <td class="px-2 py-2">...</td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-2 py-2 border-r border-gray-300">1</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">chr2:67890</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">Intronic</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">0.85</td>
+                                                <td class="px-2 py-2">...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- gRNA 2 -->
+                    <div class="border border-gray-300 rounded-lg">
+                        <div class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 transition-colors"
+                            onclick="toggleDropdown('dropdown2')">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-lg font-mono">></span>
+                                <span class="font-mono font-medium">atgcatgc</span>
+                                <span class="text-sm text-gray-500">mit: 75 doench: 65 gc: 55</span>
+                            </div>
+                            <svg id="arrow2" class="w-5 h-5 text-gray-400 transition-transform duration-200"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+
+                        <div id="dropdown2" class="hidden">
+                            <div class="px-4 pb-4">
+                                <div class="bg-gray-50 rounded-lg p-3 mb-3 text-sm font-mono">
+                                    <div>mit:</div>
+                                    <div>doench:</div>
+                                    <div>cfd:</div>
+                                    <div>gc:</div>
+                                </div>
+
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full text-xs border border-gray-300">
+                                        <thead class="bg-gray-100">
+                                            <tr>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">mismatch</th>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">header</th>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">location</th>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">scores(if
+                                                    exists)</th>
+                                                <th class="px-2 py-2 text-left">...</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-200">
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-2 py-2 border-r border-gray-300">0</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">chr3:54321</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">Promoter</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">0.78</td>
+                                                <td class="px-2 py-2">...</td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-2 py-2 border-r border-gray-300">1</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">chr4:98765</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">Intergenic</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">0.62</td>
+                                                <td class="px-2 py-2">...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- gRNA 3 -->
+                    <div class="border border-gray-300 rounded-lg">
+                        <div class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 transition-colors"
+                            onclick="toggleDropdown('dropdown3')">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-lg font-mono">></span>
+                                <span class="font-mono font-medium">atgcatgc</span>
+                                <span class="text-sm text-gray-500">mit: 85 doench: 70 gc: 58</span>
+                            </div>
+                            <svg id="arrow3" class="w-5 h-5 text-gray-400 transition-transform duration-200"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+
+                        <div id="dropdown3" class="hidden">
+                            <div class="px-4 pb-4">
+                                <div class="bg-gray-50 rounded-lg p-3 mb-3 text-sm font-mono">
+                                    <div>mit:</div>
+                                    <div>doench:</div>
+                                    <div>cfd:</div>
+                                    <div>gc:</div>
+                                </div>
+
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full text-xs border border-gray-300">
+                                        <thead class="bg-gray-100">
+                                            <tr>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">mismatch</th>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">header</th>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">location</th>
+                                                <th class="px-2 py-2 text-left border-r border-gray-300">scores(if
+                                                    exists)</th>
+                                                <th class="px-2 py-2 text-left">...</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-200">
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-2 py-2 border-r border-gray-300">0</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">chr5:11111</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">Exonic</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">0.92</td>
+                                                <td class="px-2 py-2">...</td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-2 py-2 border-r border-gray-300">2</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">chr6:22222</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">Intronic</td>
+                                                <td class="px-2 py-2 border-r border-gray-300">0.71</td>
+                                                <td class="px-2 py-2">...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+
+    </div>
+    </div>
     </div>
 </body>
 
@@ -163,6 +262,29 @@
             filterFish("");
         }, 300);
     }
+
+    function toggleDropdown(dropdownId) {
+        const dropdown = document.getElementById(dropdownId);
+        const arrow = document.getElementById('arrow' + dropdownId.slice(-1));
+
+        if (dropdown.classList.contains('hidden')) {
+            dropdown.classList.remove('hidden');
+            arrow.style.transform = 'rotate(180deg)';
+        } else {
+            dropdown.classList.add('hidden');
+            arrow.style.transform = 'rotate(0deg)';
+        }
+    }
+
+    // Make the header sticky on scroll
+    window.addEventListener('scroll', function() {
+        const stickyElement = document.querySelector('.sticky');
+        if (window.scrollY > 100) {
+            stickyElement.classList.add('shadow-md');
+        } else {
+            stickyElement.classList.remove('shadow-md');
+        }
+    });
 
     document.addEventListener("keydown", function(e) {
         if (e.key === "Escape" && !isClosingResultModal) {

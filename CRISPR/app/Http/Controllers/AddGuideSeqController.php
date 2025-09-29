@@ -40,7 +40,7 @@ class AddGuideSeqController extends Controller
     public function proxy(Request $request)
     {
         return response()->json([
-            'queued' => true,
+            'status' => 'queued',
             'req_id' => Str::uuid()->toString()
         ], 200);
     }
